@@ -53,6 +53,9 @@
 </script>
 </head>
 <body>
+<!-- Persistent gentle reminder banner -->
+<div id="reminder-banner" style="position:fixed;top:0;left:0;width:100%;text-align:center;padding:6px 0;font-size:11px;color:rgba(247,248,248,0.25);background:transparent;pointer-events:none;z-index:1;transition:opacity 2s ease;">坐下，呼吸，什麼都不用做</div>
+
 <!-- Info cards -->
 <div class="small-card">呼吸就好</div>
 <!-- story link: visible after 40s, fades with the card -->
@@ -220,6 +223,12 @@
 
 <script>
 (function() {
+  // ===== Persistent banner fade-out after 60s =====
+  setTimeout(function() {
+    var banner = document.getElementById('reminder-banner');
+    if (banner) banner.style.opacity = '0';
+  }, 60000);
+
   // ===== Storage keys =====
   var BREATH_KEY = 'breath_count';
   var METRICS_KEY = 'breath_metrics_daily';
