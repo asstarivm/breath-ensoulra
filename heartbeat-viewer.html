@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>呼吸 — 心跳儀表板</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; min-height: 100vh; background: #010102; color: rgba(247,248,248,0.7); font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif; }
+.container { max-width: 600px; margin: 0 auto; padding: 40px 20px; }
+h1 { font-size: 18px; font-weight: 300; margin-bottom: 30px; color: rgba(247,248,248,0.5); }
+.metric { background: rgba(247,248,248,0.05); border: 1px solid rgba(247,248,248,0.1); border-radius: 12px; padding: 16px 20px; margin-bottom: 12px; }
+.metric-label { font-size: 13px; color: rgba(247,248,248,0.4); margin-bottom: 4px; }
+.metric-value { font-size: 24px; color: rgba(247,248,248,0.9); }
+.note { font-size: 12px; color: rgba(247,248,248,0.3); margin-top: 30px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>♡ 心跳儀表板</h1>
+<div class="metric">
+<div class="metric-label">累積呼吸次數</div>
+<div class="metric-value" id="breath-count">—</div>
+</div>
+<div class="metric">
+<div class="metric-label">今日停留</div>
+<div class="metric-value" id="today-duration">—</div>
+</div>
+<div class="metric">
+<div class="metric-label">有效入座率</div>
+<div class="metric-value" id="resident-rate">—</div>
+</div>
+<div class="note">
+數據存在你的瀏覽器本地端。不上傳，不分析，不分享。<br/>
+你是唯一能看到這些數字的人。
+</div>
+</div>
+<script>
+var count = parseInt(localStorage.getItem('breath_count')) || 0;
+document.getElementById('breath-count').textContent = count + ' 次';
+var metrics = JSON.parse(localStorage.getItem('breath_metrics_daily') || '{}');
+var today = new Date().toISOString().slice(0,10);
+if (metrics[today]) {
+document.getElementById('today-duration').textContent = Math.round(metrics[today].totalDuration || 0) + ' 秒';
+document.getElementById('resident-rate').textContent = Math.round(metrics[today].residentRate || 0) + '%';
+} else {
+document.getElementById('today-duration').textContent = '0 秒';
+document.getElementById('resident-rate').textContent = '—';
+}
+</script>
+</body>
+</html>
